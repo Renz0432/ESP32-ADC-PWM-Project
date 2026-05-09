@@ -24,8 +24,8 @@ float lux = 0;
 float temperature = 0;
 
 float ntcBetaCoefficient = 3950;
-const float GAMMA = 0.7;
-const float RL10 = 50;
+const float GAMMA = 0.7; // curve constant of LDR, describes how resistance changes the light
+const float RL10 = 50; //LDR resistance at 10 lux
 
 
 void setup() {
@@ -44,7 +44,7 @@ void loop() {
   lux = pow(RL10 * 1000 * pow(10, GAMMA) / resistance, (1 / GAMMA));
 
   // LED Control using Lux
-  if (lux < 500) 
+  if (lux < 80) 
   {
     potValue = analogRead(POT_PIN);
 
@@ -73,8 +73,9 @@ void loop() {
   Serial.print(" | LDR: ");
   Serial.print(ldrValue);
 
-  Serial.print(" | LDR Lux: ");
+  Serial.print(" | Lux: ");
   Serial.print(lux);
+  Serial.print(lux < 80 ? " Dark": " Light");
 
   Serial.print(" | NTC Temp: ");
   Serial.print(celsius);
